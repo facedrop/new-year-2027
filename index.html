@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="bg">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Новогодишни късмети 2027</title>
@@ -41,7 +42,16 @@ footer button{border:none;background:none;padding:8px 0;font-size:.9rem}
 #draw{padding:16px 27px}
 @media(max-width:700px){h1{margin:8px 0;font-size:9vw}main{padding:16px 8px}#draw{font-size:1.04rem}#actions{gap:7px}#actions button{padding:10px;font-size:.94rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+
+#privacy{width:min(94vw,480px);padding:clamp(16px,4vw,28px);background:#0d2042;color:#fff4d8;border:1px solid #ddb774;border-radius:20px;text-align:left}
+#privacy::backdrop{background:#02091aba}
+#privacy h2{margin:0;font:normal 1.65rem Georgia,serif}
+#privacy p{margin:14px 0;font:1rem/1.45 Arial}
+#privacy a{color:#ffdc94}
+#privacy div{display:flex;flex-wrap:wrap;gap:12px}
+#privacy button{font-size:1rem;flex:1;padding:13px 10px}
+#settings{text-decoration:underline;text-underline-offset:3px}
+</style></head><body>
 <main>
 <canvas aria-hidden="true"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas><header>2027</header>
@@ -106,13 +116,64 @@ footer button{border:none;background:none;padding:8px 0;font-size:.9rem}
 
 <div id="actions" hidden><button id="save">Картичка</button><button id="share">Сподели</button></div>
 <div role="status" id="note"></div><textarea hidden readonly id="manual" aria-label="Късмет за копиране"></textarea>
-<footer><span id="total"></span><button id="toggle"></button></footer>
+<footer><span id="total"></span><button id="toggle"></button><button id="settings">Поверителност</button></footer>
 </main>
 <dialog style="background:#0b1c3c;color:white;border:1px solid #ffdc94;border-radius:20px;text-align:center">
 <img alt="Картичка с изтегления късмет" style="display:block;width:min(76vw,48svh,430px);margin:auto" id="card">
 <a style="display:block;color:#ffdc94;font: bold 18px Arial;padding:16px" id="png" download="kasmet-2027.png">Свали PNG</a>
 <form method="dialog"><button style="margin:auto;padding:10px 24px;font-size:16px">Затвори</button></form>
 </dialog>
+<dialog id="privacy" aria-labelledby="question">
+<h2 id="question">Разрешаваш ли статистика?</h2>
+<p>С твое съгласие Google Analytics ще използва бисквитки, за да отчита посещенията, тегленията на късмети и натисканията на „Сподели“.</p>
+<p>Можеш да теглиш късмети и без статистика. Промени избора си по всяко време от „Поверителност“.</p>
+<p><a href="https://policies.google.com/technologies/partner-sites?hl=bg" target="_blank" rel="noopener noreferrer">Как Google използва данните</a></p>
+<div><button id="noStats">Отказвам</button><button id="yesStats">Разрешавам</button></div>
+</dialog>
+<script>
+(()=>{
+ const id='G-YD45968B3G',key='ny27-analytics-v1'
+ const panel=document.getElementById('privacy')
+ let enabled=false,choice=null
+ try{choice=localStorage.getItem(key)}catch{}
+ const command=function(){window.dataLayer.push(arguments)}
+ window.trackFortune=name=>{if(enabled)command('event',name,{send_to:id})}
+ function startAnalytics(){
+  if(enabled || location.protocol!=='https:')return
+  window.dataLayer=window.dataLayer||[]
+  command('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
+  command('js',new Date())
+  command('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:'none',cookie_path:'/new-year-2027/',cookie_prefix:'ny27',send_page_view:true})
+  const tag=document.createElement('script')
+  tag.async=true
+  tag.src='https://www.googletagmanager.com/gtag/js?id='+id
+  document.head.appendChild(tag)
+  enabled=true
+ }
+ function decide(allow){
+  choice=allow?'yes':'no'
+  try{localStorage.setItem(key,choice)}catch{}
+  panel.close()
+  if(allow){startAnalytics();return}
+  const wasEnabled=enabled
+  enabled=false
+  window['ga-disable-'+id]=true
+  if(wasEnabled)command('consent','update',{analytics_storage:'denied'})
+  try{
+   for(const cookie of document.cookie.split(';')){
+    const name=cookie.split('=')[0].trim()
+    if(name.startsWith('ny27'))document.cookie=name+'=; Max-Age=0; Path=/new-year-2027/; Secure'
+   }
+  }catch{}
+  if(wasEnabled)location.reload()
+ }
+ document.getElementById('yesStats').onclick=()=>{window['ga-disable-'+id]=false;decide(true)}
+ document.getElementById('noStats').onclick=()=>decide(false)
+ document.getElementById('settings').onclick=()=>panel.showModal()
+ if(choice==='yes')startAnalytics()
+ else if(choice!=='no')panel.showModal()
+})()
+</script>
 <script>
 const $=s=>document.querySelector(s),rand=Math.random
 for(let i=0;i<32;i++) $('#forest').innerHTML+='<use href="#tree" transform="translate('+(64+i*12)+' '+(189+rand()*42)+') scale(.67)" opacity=".68"/>'
@@ -395,6 +456,7 @@ function reveal(){
  stats();$('#actions').hidden=false;$('#note').textContent='';$('#manual').hidden=true
 }
 $('#share').onclick=async()=>{
+ window.trackFortune('share_click')
  const url=location.protocol.startsWith('http')?location.href.split(/[?#]/)[0]:''
  const text='Моят късмет за 2027 ✨\n'+last
  const full=text+(url?'\nИзтегли и ти: '+url:'')
@@ -423,7 +485,7 @@ $('#save').onclick=()=>{
 }
 
 let pool=[],last
-$('button').onclick=()=>{
+$('#draw').onclick=()=>{
 if(!pool.length)pool=[...fortunes]
 let i
 do{i=Math.floor(rand()*pool.length)}while(pool[i]===last)
@@ -431,8 +493,8 @@ last=pool.splice(i,1)[0]
 $('.scene').classList.add('drawn')
 $('#message').textContent=last
 $('#draw span').textContent='Изтегли друг късмет'
-reveal();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+reveal();window.trackFortune("fortune_draw");if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 $('#message').animate([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'scale(1)'}],{duration:480})
 fireworks()
 }}
-</script></html>
+</script></body></html>
