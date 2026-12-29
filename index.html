@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="bg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новогодишни късмети 2027</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 52%,#143763,#091731 56%,#040c20);color:#fff7e2;text-align:center;font-family:Georgia,'Times New Roman',serif}
+main{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:36px 12px;isolation:isolate;position:relative;overflow:hidden}
+canvas{position:absolute;inset:0;z-index:-1}
+header{display:flex;align-items:center;gap:17px;color:#ffda90;font:bold 1rem Arial;letter-spacing:6px;padding-left:6px}
+header:before,header:after{content:'';width:82px;height:1px;background:linear-gradient(90deg,transparent,#e8ba6e)}
+header:after{transform:rotate(180deg)}
+h1{font-size:clamp(2.4rem,5.3vw,5.2rem);font-weight:normal;line-height:1.04;letter-spacing:-.035em;margin:16px 0 12px}
+p{color:#c6d6ef;font:1.12rem/1.5 Arial;margin:0}
+.scene{position:relative;width:min(94vw,58svh,540px);margin:0 auto}
+svg{display:block;width:100%}
+#message{position:absolute;inset:10% 12% 15%;display:grid;place-content:center;padding:6%;font-size:clamp(1.2rem,3.4svh,2rem);line-height:1.23;text-wrap:balance;text-shadow:0 2px 6px #00102c}
+#village{transition:opacity .45s}
+.drawn #village{opacity:.13}
+button{border:1px solid #fff1bd;border-radius:48px;color:#271a0e;background:linear-gradient(#ffe8ae,#f5be61);box-shadow:0 4px #a06a28,0 6px 35px #ffb53938,inset 0 2px 3px #fff8cc;font:bold 1.17rem Arial;padding:19px 36px;cursor:pointer;transition:transform .2s,filter .2s;display:flex;align-items:center;gap:13px}
+button svg{width:24px}
+button:hover{transform:translateY(-2px);filter:brightness(1.07)}
+button:active{transform:translateY(3px)}
+button:focus-visible{outline:3px solid white;outline-offset:7px}
+@media(max-width:700px){h1{max-width:10em;font-size:clamp(2.2rem,10vw,3.4rem)}p{font-size:1rem}#message{font-size:5.4vw}.scene{width:min(96vw,460px)}#message{font-size:min(5.4vw,27px)}}
+@media(max-height:540px) and (min-width:701px){.scene{width:340px}#message{font-size:20px}}
+
+main{padding:24px 12px}
+.scene{width:min(96vw,51svh,520px);min-width:min(96vw,325px);container-type:inline-size}
+#message{font-size:5.45cqw;inset:10% 12% 18%;padding:6%}
+#fx{position:fixed;pointer-events:none;z-index:2}
+#clock{font:1rem Arial;color:#ffdd99;margin-top:8px;font-variant-numeric:tabular-nums}
+footer,#actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+footer, #note{font: .9rem Arial;color:#c4d6ef}
+#note:empty,[hidden]{display:none!important}
+#note,#manual{margin-top:12px}
+#manual{width:min(90vw,440px);height:105px;font:1rem Arial}
+footer button,#actions button{background:#102849;color:#ffdfa4;border:1px solid #536780;box-shadow:none;padding:10px 15px;font:1rem Arial}
+footer button{border:none;background:none;padding:8px 0;font-size:.9rem}
+#draw{padding:16px 27px}
+@media(max-width:700px){h1{margin:8px 0;font-size:9vw}main{padding:16px 8px}#draw{font-size:1.04rem}#actions{gap:7px}#actions button{padding:10px;font-size:.94rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main>
+<canvas aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas><header>2027</header>
+<h1>Новогодишни късмети</h1>
+<p>Какво те очаква през новата година?</p><div id="clock"></div>
+<div class="scene">
+<svg viewBox="0 0 500 480" aria-hidden="true">
+<defs>
+<radialGradient id="glass" cx=".49" cy=".47" r=".55"><stop stop-color="#234f89"/><stop offset=".69" stop-color="#102c58"/><stop offset=".86" stop-color="#234678"/><stop offset=".95" stop-color="#87b6df"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+<linearGradient id="gold"><stop stop-color="#704019"/><stop offset=".12" stop-color="#ffdc84"/><stop offset=".32" stop-color="#c78738"/><stop offset=".56" stop-color="#ffe8aa"/><stop offset=".9" stop-color="#b87425"/><stop offset="1" stop-color="#ffe6aa"/></linearGradient>
+<linearGradient id="wood"><stop stop-color="#050d23"/><stop offset=".2" stop-color="#224672"/><stop offset=".5" stop-color="#0b1c3c"/><stop offset=".83" stop-color="#162e52"/><stop offset="1" stop-color="#040c22"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#ffd377" stop-opacity=".85"/><stop offset="1" stop-color="#ffaf32" stop-opacity="0"/></radialGradient>
+<clipPath id="ball"><circle cx="250" cy="220" r="189"/></clipPath>
+<g id="tree"><path fill="#092344" d="M0 0L-18 45H-11L-28 79H-17L-37 117H37L17 79H28L11 45H18Z"/><path fill="#d9eeff" d="M0 0L-18 45L-4 36L2 40L9 35L18 45ZM-11 45L-29 79L-8 67L2 72L13 66L28 79L12 45L16 57L1 61L-8 56L-17 63ZM-18 79L-38 117L-11 102L1 109L16 100L37 117L17 79L20 94L7 89L-5 96L-20 90Z"/></g>
+<g id="house">
+<path fill="#81402d" d="M-51 0V-61L-10-99L29-60H76V0Z"/>
+<path fill="#492731" d="M28-60H76V0H28Z"/>
+<path fill="#381e24" d="M42-76V-105H54V-74"/>
+<path fill="#142749" d="M-10-104H46L87-57H27Z"/>
+<path fill="#effaff" d="M-62-53L-13-111H49L89-62L84-56L52-60L31-56L-10-97L-58-47Z"/>
+<path fill="#abbfdf" d="M-10-97L31-56H84L58-64L36-66Z"/>
+<g fill="#ffdb72" stroke="#fd9546" stroke-width="2"><circle cx="-11" cy="-67" r="8"/><path d="M-42-42H-24V-19H-42ZM2-42H19V-19H2ZM43-42H62V-19H43Z"/></g>
+<path stroke="#702e19" stroke-width="2" d="M-33-42V-19M10-42V-19M52-42V-19M-43-31H64"/>
+<path fill="#362133" d="M-19 0V-37H-3V0Z"/>
+<circle cy="-35" r="65" fill="url(#halo)" opacity=".55"/>
+</g>
+<path id="star" d="M0-15Q2-2 11 0Q2 2 0 15Q-2 2-11 0Q-2-2 0-15" fill="#ffe5a0"/>
+</defs>
+<ellipse cx="250" cy="443" rx="180" ry="19" fill="#020819" opacity=".6" style="filter:blur(9px)"/>
+<circle cx="250" cy="220" r="190" fill="url(#glass)" stroke="#d1efff" stroke-width="2"/>
+<g clip-path="url(#ball)">
+<g id="village">
+<circle cx="230" cy="114" r="78" fill="url(#halo)" opacity=".32"/>
+<path fill="#ffdf91" d="M235 76A36 36 0 1 0 265 121A32 32 0 0 1 235 76"/>
+<path fill="#5778ae" d="M45 266L132 173L158 195L198 159L259 225L339 144L464 262V390H45"/>
+<path fill="#c6def9" d="M132 173L100 208L132 190L150 205L158 195ZM198 159L143 209L185 188L191 198L201 183L233 197ZM339 144L283 201L322 178L331 191L339 167L374 192Z"/>
+<g id="forest"></g>
+<path fill="#bdd8f2" d="M30 279Q142 244 259 277T470 251V451H30"/>
+<use href="#house" transform="translate(311 284) scale(.64)"/>
+<use href="#house" transform="translate(212 310) scale(1.09)"/>
+<path fill="#f3faff" d="M40 316Q145 276 240 311Q348 267 450 307V430H40"/>
+<path fill="#a3c4ea" d="M230 307Q345 316 271 333T292 385H211Q165 348 247 333T230 307"/>
+<use href="#tree" transform="translate(113 155) scale(1.54)"/>
+<use href="#tree" transform="translate(366 164) scale(1.44)"/>
+<use href="#tree" transform="translate(325 244) scale(.9)"/>
+<use href="#tree" transform="translate(158 236) scale(1.05)"/>
+<path fill="#e1efff" d="M60 335Q155 322 232 363Q333 320 450 339V426H60"/>
+<g id="snow"></g>
+<use href="#star" x="166" y="126"/><use href="#star" x="300" y="101"/>
+</g>
+<path fill="none" stroke="white" opacity=".49" stroke-linecap="round" stroke-width="7" d="M101 136Q134 73 196 56M90 164L87 174M401 305Q420 273 423 237"/>
+</g>
+<path fill="url(#wood)" stroke="url(#gold)" stroke-width="3" d="M128 371Q250 392 372 371L397 431Q250 464 103 431Z"/>
+<path d="M128 371Q250 392 372 371M105 431Q250 460 395 431" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+<path d="M121 390Q250 411 379 390M112 419Q250 447 388 419" stroke="url(#gold)" fill="none" stroke-width="1.5"/>
+<use href="#star" x="250" y="418"/><path stroke="#e8bd73" d="M170 413L228 418M272 418L330 413"/>
+<use href="#star" x="51" y="119"/><use href="#star" x="455" y="306"/><use href="#star" x="425" y="69"/>
+</svg>
+<div role="status" id="message"></div>
+</div>
+<button id="draw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 3Q11 12 19 13Q11 14 10 23Q9 14 1 13Q9 12 10 3ZM19 1L20 5L23 6L20 7L19 11L18 7L15 6L18 5Z"/></svg><span>Изтегли късмет</span></button>
+
+<div id="actions" hidden><button id="save">Картичка</button><button id="share">Сподели</button></div>
+<div role="status" id="note"></div><textarea hidden readonly id="manual" aria-label="Късмет за копиране"></textarea>
+<footer><span id="total"></span><button id="toggle"></button></footer>
+</main>
+<dialog style="background:#0b1c3c;color:white;border:1px solid #ffdc94;border-radius:20px;text-align:center">
+<img alt="Картичка с изтегления късмет" style="display:block;width:min(76vw,48svh,430px);margin:auto" id="card">
+<a style="display:block;color:#ffdc94;font: bold 18px Arial;padding:16px" id="png" download="kasmet-2027.png">Свали PNG</a>
+<form method="dialog"><button style="margin:auto;padding:10px 24px;font-size:16px">Затвори</button></form>
+</dialog>
+<script>
+const $=s=>document.querySelector(s),rand=Math.random
+for(let i=0;i<32;i++) $('#forest').innerHTML+='<use href="#tree" transform="translate('+(64+i*12)+' '+(189+rand()*42)+') scale(.67)" opacity=".68"/>'
+for(let i=0;i<225;i++) $('#snow').innerHTML+='<circle cx="'+rand()*500+'" cy="'+rand()*370+'" r="'+(.45+rand()*1.8)+'" fill="white" opacity="'+(.35+rand()*.65)+'"/>'
+function sky(){
+const c=$('canvas'),w=$('main').clientWidth,h=$('main').clientHeight,d=Math.min(devicePixelRatio,2)
+c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px'
+let g=c.getContext('2d');g.scale(d,d)
+function dot(x,y,r,a){g.globalAlpha=a;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+for(let i=0;i<w*h/2400;i++){
+g.fillStyle=i%3?'#d7eaff':'#ffd886'
+let x=rand()*w,y=rand()*h
+dot(x,y,rand()*1.6,.15+rand()*.7)
+if(i%14===0){dot(x,y,5,.06);dot(x,y,2,.75)}
+}
+function burst(x,y,r,color){
+g.fillStyle=color
+for(let i=0;i<62;i++){
+let a=i*2.4,l=r*(.42+.58*rand())
+for(let j=7;j<68;j++){
+let t=j/68
+dot(x+Math.cos(a)*l*t,y+Math.sin(a)*l*t+l*.24*t*t,t>.96?1.15:.72,(.15+rand()*.79)*t)
+}}}
+let r=Math.min(w*.13,190)
+burst(.115*w,h*.37,r,'#ffd382');burst(.89*w,h*.29,r*.82,'#ffdb97')
+burst(.81*w,h*.65,r*.53,'#9ccfff');burst(.21*w,h*.72,r*.39,'#a2cdff')
+}
+sky();onresize=sky
+const fortunes=`Един спонтанен уикенд ще ти подари любим спомен за цял живот.
+В джоба пари, в сърцето искри, а на масата – верни другари до зори!
+Ще получиш ключ за място, което скоро ще наричаш дом.
+Някой ще ти каже „Обичам те“ точно когато най-малко очакваш.
+През 2027 година ще превърнеш любимото си хоби в доход.
+Чака те море, а до него – два свободни шезлонга и чудесна компания.
+Ще сбъднеш мечта, за която досега си говорил само на шега.
+Здраве ще те води за ръка през цялата година!
+Една случайна среща ще сложи начало на голямо приятелство.
+Куфарът ти ще види повече свят от дивана ти тази година.
+Ще чуеш хубава новина, която ще събере цялото семейство на една маса.
+Смела идея ще ти донесе първата голяма печалба за годината.
+Ще намериш време за онова, което все отлагаш за „някой ден“.
+Очаква те нова работа с повече свобода и по-късно ставане.
+Тази пролет ще разцъфне любов, която ще те топли и през зимата.
+Ще откриеш ново любимо място съвсем близо до дома си.
+През лятото ще танцуваш до изгрев под открито небе.
+Стар приятел ще се обади с предложение, на което ще кажеш „Да!“.
+Ще научиш нещо ново и до декември вече ще учиш другите на него.
+По-малко грижи, повече смях и цяла година сладък живот!
+Ще те изненадат с билет за концерт на любим изпълнител.
+Очакват те дълги неделни закуски и кратки работни петъци.
+Ще направиш първата крачка и ще се чудиш защо си чакал толкова.
+Тази година касичката ще се напълни преди списъка с желания.
+Ще посрещнеш следващата Нова година на място, за което сега мечтаеш.
+Едно пътуване с влак ще се превърне в приключение за разказване.
+Късметът ще паркира пред дома ти на четири колела.
+Ще имаш здраве за дълги преходи и приятели за всяка пътека.
+Добрина, която си направил отдавна, ще се върне при теб двойно.
+Една усмивка на опашката за кафе ще промени плановете ти за годината.
+Ще получиш писмо на хартия и ще го пазиш с години.
+Една разходка за хляб ще завърши с дългоочаквана среща.
+Ще си имаш таен почитател, който не умее да пази тайни.
+Любовта ще те намери на дансинга.
+Два чадъра ще останат вкъщи, а вие ще се смеете под дъжда.
+Ще чуеш името си в любимата песен на някого.
+Предстои ти първа среща, която ще продължи до последния трамвай.
+Ще получиш цветя в съвсем обикновен вторник.
+Някой ще измине стотици километри за една прегръдка с теб.
+Две чаши за кафе ще станат любимата ти гледка сутрин.
+Ще видиш северното сияние със собствените си очи.
+В паспорта ти ще се появи печат от нов континент.
+На непознат остров ще се почувстваш у дома.
+Ще изпиеш сутрешното си кафе на брега на Бяло море.
+В Рим монетата ти ще попадне точно в целта.
+Ще снимаш изгрева от най-високия връх, който си изкачвал досега.
+Една грешна отбивка ще те отведе до чудна гледка.
+Ще намериш плаж, който още го няма в пътеводителите.
+Почивката ти ще се удължи с няколко подарени дни.
+В малко родопско село ще опиташ най-вкусната закуска.
+Ще подпишеш договор, който отдавна чакаш.
+Първият ти клиент ще доведе още десет.
+Идея от тефтера ти ще се превърне в собствен бизнес.
+Очаква те повишение с хубава изненада във фиша.
+Ще получиш признание за труд, който досега е оставал скрит.
+Нов колега ще се превърне в доверен приятел.
+Ще работиш с човек, на когото отдавна се възхищаваш.
+Твое предложение ще спести часове работа на целия екип.
+Ще завършиш най-трудния си проект преди срока.
+Ще избираш между две чудесни предложения за работа.
+Ще откриеш забравена банкнота в джоба на зимното палто.
+Тази година ще спестиш за нещо голямо с малки стъпки.
+Една стара вещ ще се окаже истинско съкровище.
+Ще намериш мечтаната покупка на половин цена.
+Неочакван бонус ще покрие следващата ти екскурзия.
+Ще платиш последната вноска и ще си отдъхнеш.
+Ще получиш първия си хонорар за нещо, което правиш за удоволствие.
+Ще спечелиш награда от конкурс, в който едва си се навил да участваш.
+Портфейлът ти ще напълнее, без да пази диета.
+Ще продадеш нещо ненужно и ще си купиш незабравимо преживяване.
+В дома ти ще замирише на прясно изпечен хляб.
+На балкона ти ще поникне малка градина.
+Ремонтът ще приключи навреме и дори ще останат пари за диван.
+Ще намериш идеалното кресло за дълги вечери с книга.
+Малка промяна у дома ще направи сутрините ти по-приятни.
+Ще отпразнуваш новоселско парти с любимите си хора.
+Ще ти подарят растение, което ще цъфти цяла година.
+Около масата ти ще трябва още един стол за нов член на семейството.
+Ще откриеш стара семейна снимка с удивителна история.
+Съсед ще почука с топла баница и добра новина.
+Ще откриеш спорт, за който с радост ще ставаш рано.
+Сутрешните разходки ще ти носят сили за целия ден.
+Ще се наспиваш дори в понеделник.
+Тази година ще задминеш собствения си рекорд.
+Ще имаш енергия и за работа, и за танци след нея.
+Чист въздух и планински пътеки ще ти върнат бодростта.
+Ще намериш време за себе си дори в най-заетия ден.
+Ще оставиш един лош навик в старата година.
+Ще се научиш да почиваш без угризения.
+Смехът ще бъде ежедневната ти гимнастика.
+Ще събереш старата компания след години раздяла.
+Някой ще си спомни малка твоя мечта и ще я сбъдне.
+Ще станеш кръстник на нова традиция сред приятелите си.
+Една вечер с настолни игри ще влезе в семейните легенди.
+Ще получиш покана за сватба на много специално място.
+С приятел ще осъществите план отпреди десет години.
+Ще намериш човек, който разбира шегите ти от половин дума.
+Гласово съобщение отдалеч ще те разсмее до сълзи.
+Ще се запознаеш с бъдещия си спътник в приключенията.
+Ще ти организират изненада, без да заподозреш нищо.
+Ще проговориш чужд език точно когато ти потрябва.
+Ще вземеш важен изпит от първия път.
+Ще намериш учител, който прави сложните неща лесни.
+Ще прочетеш книга, която ще промени плановете ти за добро.
+Курс, започнат от любопитство, ще ти отвори нова професия.
+Ще овладееш инструмент и ще изсвириш любимата си песен.
+Първата ти презентация пред голяма публика ще завърши с аплодисменти.
+Ще научиш семеен занаят от майстор.
+Ще откриеш, че имаш талант за фотография.
+Диплома с твоето име ще намери място на стената.
+Твоя снимка ще стане корица на списание.
+Ще напишеш първата страница на дълго отлагана книга.
+Ще чуеш своя история по радиото.
+Една драскулка ще се превърне в красиво лого.
+Ще видиш името си на изложба.
+Ще измислиш игра, която ще събере всички около масата.
+Някой ще поиска автографа ти за първи път.
+Ще направиш подарък със собствените си ръце и ще трогнеш някого.
+Твое видео ще обиколи света, докато спиш.
+Ще получиш вдъхновение на най-неочакваното място.
+Ще откриеш тайната съставка на любимата гозба от детството.
+Домашната ти пица ще засенчи тази от кварталната пицария.
+Ще береш домати от собствената си градина.
+Ще опиташ плод, чието име днес не можеш да произнесеш.
+Ще те посрещнат с любимата ти торта без повод.
+Ще вечеряш под звездите в стар лозов масив.
+Първият ти опит с козунак ще е на конци!
+Ще получиш бурканче сладко и покана за гости на село.
+Ще откриеш малка пекарна, заради която си струва да станеш рано.
+Твоя рецепта ще стане хит на празничната трапеза.
+Ще хващаш зелената вълна дори в час пик.
+Все ще намираш място за паркиране пред входа.
+Кафето ще е горещо, а служебните срещи – кратки.
+Чорапите ти най-сетне ще излизат по двойки от пералнята.
+Винаги ще избираш най-бързата опашка.
+Ще намериш дистанционното още при първото търсене.
+Най-добрият ти виц ще разсмее дори шефа.
+Котка ще те избере за свой личен асистент.
+Ще получиш последното парче баница, а в него и паричката.
+Будилникът ти ще звъни по-рядко от поканите за празник.
+Ще видиш делфини от палубата на лодка.
+Ще прекараш нощ на палатка под дъжд от падащи звезди.
+Ще се качиш на балон и ще видиш света отвисоко.
+Ще караш колело край река чак до залез.
+Ще научиш имената на три съзвездия от специален човек.
+Ще откриеш четирилистна детелина на първия пролетен пикник.
+Ще видиш двойна дъга в деня на важно решение.
+Ще попаднеш на поляна, пълна с диви ягоди.
+Ще оставиш първите следи в пресния сняг.
+Ще посрещнеш юлското слънце с китара край огъня.
+Ще кажеш смело „не“ и ще си освободиш цяла събота.
+Ще се разделиш с едно старо притеснение завинаги.
+Ще получиш втори шанс точно когато си готов за него.
+Ще намериш точните думи за труден разговор.
+Ще простиш стара обида и ще ти олекне.
+Ще преодолееш страх, който днес ти изглежда огромен.
+Ще вземеш решение, за което след година ще си благодариш.
+Ще послушаш интуицията си и тя ще те заведе на правилното място.
+Ще замениш едно „няма как“ с гордо „успях“.
+Ще си подариш цял месец без бързане.
+Януари ще започне с покана за хубаво пътешествие.
+Февруари ще стопли сърцето ти с ръчно написана картичка.
+През март заедно с мартеницата ще получиш добра вест.
+Април ще ти донесе повод да отвориш бутилка шампанско.
+През май ще танцуваш сред аромат на люляк.
+Юни ще ти подари първия урок по сърф.
+През август ще събереш повече спомени, отколкото снимки.
+Септември ще започне с нов адрес и прекрасна гледка.
+През октомври ще се върнеш на любимо място от детството.
+Декември ще изпълни последното желание от списъка ти.
+Ще станеш нечий любим разказвач на приказки.
+Хубава новина ще прекъсне скучна среща.
+Ще получиш картичка от другия край на света.
+Един изгубен предмет ще намери пътя си обратно при теб.
+Ще спечелиш състезание с малко късмет и много упоритост.
+Ще бъдеш на първия ред в театъра за премиера.
+Ще ти поверят ключа към семейна тайна с щастлив край.
+Ще срещнеш любим спортист и ще си направите снимка.
+Ще видиш родния си град през очите на влюбен турист.
+Ще получиш неочаквано „Благодаря“ години след добра постъпка.
+Ще засадиш дърво, под което един ден ще си почиваш.
+Ще помогнеш на някого да открие призванието си.
+Твоя дума ще даде смелост на близък човек.
+Ще намериш дом за бездомно кученце.
+Ще събереш съмишленици за кауза, която ти е на сърце.
+Ще подариш стара книга и ще получиш ново приятелство.
+Ще направиш нечий рожден ден незабравим.
+Твой съвет ще спаси приятел от голяма главоблъсканица.
+Ще научиш дете да кара колело.
+Ще откриеш колко радост носи една тайна изненада.
+Ще получиш отговор с голямо „ДА“ на най-важния си въпрос.
+В пощата ти ще пристигне покана за мечтано събитие.
+Ще откриеш малък джаз клуб, в който ще те познават по име.
+Ще отпразнуваш победа, за която днес знаеш само ти.
+Ще си вземеш отпуск точно навреме за най-слънчевата седмица.
+Ще ти подарят часовник и много свободно време.
+Ще намериш съкровище на тавана в стара кутия за обувки.
+Празен лист и един молив ще сложат начало на голям проект.
+Ще имаш повече поводи за наздравици, отколкото чаши в шкафа.
+В края на годината ще си кажеш „Ех, че хубава беше тази 2027-а!“`.split('\n')
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+const fx=$('#fx'),ctx=fx.getContext('2d')
+let flakes=[],sparks=[],frame,fall=!motion.matches
+function resize(){
+ fx.width=innerWidth;fx.height=innerHeight
+ flakes=Array.from({length:Math.min(135,innerWidth/8)},()=>({x:rand()*fx.width,y:rand()*fx.height,r:.6+rand()*1.7}))
+}
+resize();addEventListener('resize',resize)
+function paint(t){
+ ctx.clearRect(0,0,fx.width,fx.height)
+ if(fall){
+ ctx.fillStyle='#fff';ctx.globalAlpha=.52
+ for(const f of flakes){
+ f.y=(f.y+f.r*.32)%fx.height;f.x=(f.x+fx.width+Math.sin(t/1600+f.r)*.3)%fx.width
+ ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill()
+ }}
+ sparks=sparks.filter(p=>p.life>0)
+ for(const p of sparks){
+ ctx.strokeStyle=p.c;ctx.globalAlpha=p.life/65;ctx.lineWidth=2
+ ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+p.dx*2,p.y+p.dy*2);ctx.stroke()
+ p.x+=p.dx;p.y+=p.dy;p.dx*=.977;p.dy=p.dy*.977+.05;p.life--
+ }
+ frame=fall||sparks.length?requestAnimationFrame(paint):0
+}
+function start(){if(!frame)frame=requestAnimationFrame(paint)}
+function fireworks(){
+ sparks=[]
+ for(let i=0;i<4;i++)for(let j=0;j<85;j++){
+ const a=j*2.4,v=rand()*6+1
+ sparks.push({x:fx.width*[.13,.87,.19,.81][i],y:fx.height*[.29,.35,.68,.72][i],dx:v*Math.cos(a),dy:v*Math.sin(a),life:65,c:['#ffd786','#ff9e99','#99dfff','#ffe49d'][i]})
+ }
+ start()
+}
+function snowLabel(){
+ $('#toggle').textContent=fall?'❄ Спри снега':'❄ Пусни снега';start()
+}
+snowLabel()
+$('#toggle').onclick=()=>{fall=!fall;snowLabel()}
+motion.onchange=()=>{fall=!motion.matches;sparks=[];snowLabel()}
+function tick(){
+ let s=Math.ceil((Date.parse('2027-01-01T00:00:00+02:00')-Date.now())/1000)
+ const pad=n=>String(Math.floor(n)).padStart(2,'0')
+ $('#clock').textContent=s<=0?'Честита нова 2027 година!':'До 2027 г. · '+Math.floor(s/86400)+' д. '+pad(s/3600%24)+':'+pad(s/60%60)+':'+pad(s%60)
+}
+tick();setInterval(tick,1000)
+let count=0
+try{count=Number(localStorage.getItem('kasmet27-count'))||0}catch{}
+function stats(){$('#total').textContent='Тегления в този браузър: '+count}
+stats()
+function reveal(){
+ count++;try{localStorage.setItem('kasmet27-count',count)}catch{}
+ stats();$('#actions').hidden=false;$('#note').textContent='';$('#manual').hidden=true
+}
+$('#share').onclick=async()=>{
+ const url=location.protocol.startsWith('http')?location.href.split(/[?#]/)[0]:''
+ const text='Моят късмет за 2027 ✨\n'+last
+ const full=text+(url?'\nИзтегли и ти: '+url:'')
+ try{if(navigator.share){await navigator.share({title:document.title,text,...(url?{url}:{})});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(full);$('#note').textContent='Копирано! Постави текста в чат или публикация.'}
+ catch{$('#manual').hidden=false;$('#manual').value=full;$('#manual').select();$('#note').textContent='Копирай маркирания текст.'}
+}
+$('#save').onclick=()=>{
+ const c=document.createElement('canvas');c.width=1080;c.height=1350
+ const g=c.getContext('2d'),bg=g.createRadialGradient(540,600,0,540,600,900)
+ bg.addColorStop(0,'#1c4479');bg.addColorStop(1,'#040c20');g.fillStyle=bg;g.fillRect(0,0,1080,1350)
+ g.drawImage($('canvas'),0,0,1080,1350)
+ g.strokeStyle='#edc67d';g.lineWidth=3;g.strokeRect(45,45,990,1260)
+ g.textAlign='center';g.fillStyle='#ffe2a1';g.font='46px Georgia,serif';g.fillText('✦   МОЯТ КЪСМЕТ   ✦',540,210)
+ g.font='160px Georgia,serif';g.fillText('2027',540,397)
+ g.fillStyle='#fff6df';g.font='62px Georgia,serif'
+ const lines=['']
+ for(const word of last.split(' ')){
+ const line=(lines.at(-1)+' '+word).trim()
+ if(g.measureText(line).width>818)lines.push(word);else lines[lines.length-1]=line
+ }
+ lines.forEach((s,i)=>g.fillText(s,540,750+(i-(lines.length-1)/2)*82))
+ g.fillStyle='#ffdc94';g.font='italic 52px Georgia,serif';g.fillText('Честита Нова година!',540,1170)
+ $('#png').href=$('#card').src=c.toDataURL()
+ $('dialog').showModal()
+}
+
+let pool=[],last
+$('button').onclick=()=>{
+if(!pool.length)pool=[...fortunes]
+let i
+do{i=Math.floor(rand()*pool.length)}while(pool[i]===last)
+last=pool.splice(i,1)[0]
+$('.scene').classList.add('drawn')
+$('#message').textContent=last
+$('#draw span').textContent='Изтегли друг късмет'
+reveal();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+$('#message').animate([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'scale(1)'}],{duration:480})
+fireworks()
+}}
+</script></html>
